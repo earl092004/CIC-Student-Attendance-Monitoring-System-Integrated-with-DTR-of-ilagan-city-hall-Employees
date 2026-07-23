@@ -87,6 +87,8 @@ This keeps reporting simple, standardized, and aligned with academic records.
 - Attendance Editing with Audit Trail
 - Attendance History
 
+> Progress: baseline Phase 2 database tables are now available in `/database/schema.sql`.
+
 ### Phase 3 – Reporting
 - Printable Semester Attendance Sheet (PDF)
 - Excel Export

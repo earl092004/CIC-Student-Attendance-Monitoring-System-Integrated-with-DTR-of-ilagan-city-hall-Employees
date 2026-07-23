@@ -119,9 +119,64 @@ CREATE TABLE IF NOT EXISTS class_schedules (
     FOREIGN KEY (instructor_id) REFERENCES instructors(id) ON DELETE RESTRICT
 );
 
+CREATE TABLE IF NOT EXISTS class_sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    class_schedule_id INTEGER NOT NULL,
+    session_date TEXT NOT NULL,
+    start_time TEXT NOT NULL,
+    end_time TEXT NOT NULL,
+    room TEXT,
+    generation_mode TEXT NOT NULL DEFAULT 'auto' CHECK (generation_mode IN ('auto', 'manual')),
+    status TEXT NOT NULL DEFAULT 'scheduled' CHECK (status IN ('scheduled', 'completed', 'cancelled')),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CHECK (time(start_time) < time(end_time)),
+    UNIQUE (class_schedule_id, session_date),
+    FOREIGN KEY (class_schedule_id) REFERENCES class_schedules(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS attendance_records (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    class_session_id INTEGER NOT NULL,
+    student_id INTEGER NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('present', 'late', 'absent', 'excused')),
+    remarks TEXT,
+    recorded_by_user_id INTEGER,
+    recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_by_user_id INTEGER,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (class_session_id, student_id),
+    FOREIGN KEY (class_session_id) REFERENCES class_sessions(id) ON DELETE CASCADE,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE RESTRICT,
+    FOREIGN KEY (recorded_by_user_id) REFERENCES users(id) ON DELETE SET NULL,
+    FOREIGN KEY (updated_by_user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS attendance_audit_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    attendance_record_id INTEGER,
+    class_session_id INTEGER NOT NULL,
+    student_id INTEGER NOT NULL,
+    action TEXT NOT NULL CHECK (action IN ('insert', 'update', 'delete')),
+    old_status TEXT CHECK (old_status IS NULL OR old_status IN ('present', 'late', 'absent', 'excused')),
+    new_status TEXT CHECK (new_status IS NULL OR new_status IN ('present', 'late', 'absent', 'excused')),
+    changed_by_user_id INTEGER,
+    reason TEXT,
+    changed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (attendance_record_id) REFERENCES attendance_records(id) ON DELETE SET NULL,
+    FOREIGN KEY (class_session_id) REFERENCES class_sessions(id) ON DELETE CASCADE,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE RESTRICT,
+    FOREIGN KEY (changed_by_user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
 CREATE INDEX IF NOT EXISTS idx_students_number ON students(student_number);
 CREATE INDEX IF NOT EXISTS idx_instructors_number ON instructors(employee_number);
 CREATE INDEX IF NOT EXISTS idx_subjects_code ON subjects(code);
 CREATE INDEX IF NOT EXISTS idx_enrollments_semester_section ON enrollments(semester_id, section_id);
 CREATE INDEX IF NOT EXISTS idx_class_schedules_semester_section ON class_schedules(semester_id, section_id);
+CREATE INDEX IF NOT EXISTS idx_class_sessions_schedule_date ON class_sessions(class_schedule_id, session_date);
+CREATE INDEX IF NOT EXISTS idx_attendance_records_session ON attendance_records(class_session_id);
+CREATE INDEX IF NOT EXISTS idx_attendance_records_student ON attendance_records(student_id);
+CREATE INDEX IF NOT EXISTS idx_attendance_audit_record ON attendance_audit_logs(attendance_record_id);
+CREATE INDEX IF NOT EXISTS idx_attendance_audit_session_student ON attendance_audit_logs(class_session_id, student_id);

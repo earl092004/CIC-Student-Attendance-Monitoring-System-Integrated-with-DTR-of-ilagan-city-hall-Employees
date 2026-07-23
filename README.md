@@ -1,4 +1,4 @@
-# CIC Student Attendance Monitoring System (Planning Phase)
+# CIC Student Attendance Monitoring System (Planning + Database Design)
 
 This repository is now focused on planning the transition from the existing DTR-based system into a **Student Attendance Monitoring System** for the newly opened **City of Ilagan College**.
 
@@ -11,10 +11,9 @@ Build a reliable, easy-to-use attendance platform that helps:
 
 ## 2) Planning Scope (Current Phase)
 
-For now, this project is in **brainstorming/planning only**.  
-No production implementation decisions are final yet.
+For now, this project remains in **brainstorming/planning** for application implementation, with the database model actively developed.
 
-> Update: Initial development has started with a baseline Phase 1 database schema in `/database/schema.sql`.
+> Update: Database design now covers Phase 1 through Phase 4 in `/database/schema.sql`.
 
 ## 3) Initial Feature Brainstorm
 
@@ -101,6 +100,8 @@ This keeps reporting simple, standardized, and aligned with academic records.
 - Archive Completed Semesters
 - Audit Logs
 - System Settings (attendance statuses, late threshold, semester dates)
+
+> Progress: baseline Phase 3 reporting views and Phase 4 administration tables/settings are now available in `/database/schema.sql`.
 
 ## 10) Value Proposition for City of Ilagan College
 

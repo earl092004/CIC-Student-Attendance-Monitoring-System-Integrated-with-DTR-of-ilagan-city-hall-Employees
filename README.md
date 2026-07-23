@@ -62,3 +62,49 @@ No production implementation decisions are final yet.
 - **Milestone 3:** MVP development  
 - **Milestone 4:** Pilot testing at City of Ilagan College  
 - **Milestone 5:** Improvements and rollout
+
+## 8) Session-Based Semester Model
+
+Reports should aggregate all class sessions within a selected semester.  
+This keeps reporting simple, standardized, and aligned with academic records.
+
+## 9) MVP Roadmap (Prioritized)
+
+### Phase 1 – Foundation
+- Authentication & Role-Based Access
+- Semester Management
+- Student Management
+- Instructor Management
+- Subject Management
+- Section Management
+- Class Schedule Management
+
+### Phase 2 – Core Attendance
+- Automatic Class Session Generation from Schedules
+- Attendance Recording (Present, Late, Absent, Excused)
+- Attendance Editing with Audit Trail
+- Attendance History
+
+### Phase 3 – Reporting
+- Printable Semester Attendance Sheet (PDF)
+- Excel Export
+- Attendance Summary per Student
+- Attendance Summary per Class
+- Attendance Statistics Dashboard
+
+### Phase 4 – Administration
+- Search & Filters
+- Archive Completed Semesters
+- Audit Logs
+- System Settings (attendance statuses, late threshold, semester dates)
+
+## 10) Value Proposition for City of Ilagan College
+
+The system should focus on reducing instructor workload while producing accurate, auditable records:
+- Record attendance in under 2 minutes per class
+- Automatically calculate attendance percentages
+- Generate official semester attendance sheets with one click (PDF/Excel)
+- Maintain a complete audit trail of attendance changes
+- Archive attendance records by semester for audits and accreditation
+
+This creates a strong and realistic MVP that can later expand into QR/RFID check-ins, student portals, notifications, and analytics without major redesign.

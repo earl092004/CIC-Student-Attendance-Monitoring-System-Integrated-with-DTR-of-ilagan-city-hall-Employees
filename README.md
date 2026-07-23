@@ -14,6 +14,8 @@ Build a reliable, easy-to-use attendance platform that helps:
 For now, this project is in **brainstorming/planning only**.  
 No production implementation decisions are final yet.
 
+> Update: Initial development has started with a baseline Phase 1 database schema in `/database/schema.sql`.
+
 ## 3) Initial Feature Brainstorm
 
 ### Core MVP
